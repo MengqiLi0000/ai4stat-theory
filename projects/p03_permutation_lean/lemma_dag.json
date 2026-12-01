@@ -1,0 +1,8 @@
+{
+  "file": "lean/AI4StatTheory/Permutation.lean",
+  "nodes": [
+    {"name": "card_pvalue_le",   "deps": [],                 "kind": "combinatorial"},
+    {"name": "level",            "deps": ["card_pvalue_le"], "kind": "measure"},
+    {"name": "ordering_uniform", "deps": [],                 "kind": "measure"}
+  ]
+}

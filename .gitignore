@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+results/
+runs/
+.env
+lean/.lake/
+lean/lake-manifest.json.bak
+.DS_Store

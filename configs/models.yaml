@@ -1,0 +1,35 @@
+# Model roster shared by all projects.
+# Each entry names a provider adapter (see src/ai4stat/models.py) and the
+# environment variable holding its credential. Open-weight models are served
+# through any OpenAI-compatible endpoint (e.g. vLLM, SGLang) at `base_url`.
+# Model identifiers change frequently; verify them against provider docs.
+
+frontier:
+  gpt-5:            {provider: openai,    model: gpt-5,                       key_env: OPENAI_API_KEY}
+  o3:               {provider: openai,    model: o3,                          key_env: OPENAI_API_KEY}
+  o4-mini:          {provider: openai,    model: o4-mini,                     key_env: OPENAI_API_KEY}
+  claude-opus:      {provider: anthropic, model: claude-opus-4-1,             key_env: ANTHROPIC_API_KEY}
+  gemini-2.5-pro:   {provider: openai,    model: gemini-2.5-pro,              key_env: GEMINI_API_KEY,
+                     base_url: "https://generativelanguage.googleapis.com/v1beta/openai"}
+  grok-4:           {provider: openai,    model: grok-4,                      key_env: XAI_API_KEY,
+                     base_url: "https://api.x.ai/v1"}
+
+open_weight:
+  gpt-oss-120b:     {provider: openai,    model: openai/gpt-oss-120b,         key_env: LOCAL_API_KEY, base_url: "http://localhost:8000/v1"}
+  gpt-oss-20b:      {provider: openai,    model: openai/gpt-oss-20b,          key_env: LOCAL_API_KEY, base_url: "http://localhost:8000/v1"}
+  deepseek-r1:      {provider: openai,    model: deepseek-reasoner,           key_env: DEEPSEEK_API_KEY,
+                     base_url: "https://api.deepseek.com/v1"}
+  qwen3-235b:       {provider: openai,    model: Qwen/Qwen3-235B-A22B,        key_env: LOCAL_API_KEY, base_url: "http://localhost:8000/v1"}
+  kimi-k2:          {provider: openai,    model: kimi-k2,                     key_env: MOONSHOT_API_KEY,
+                     base_url: "https://api.moonshot.ai/v1"}
+
+math_specialized:
+  deepseek-math-v2: {provider: openai,    model: deepseek-ai/DeepSeek-Math-V2,          key_env: LOCAL_API_KEY, base_url: "http://localhost:8000/v1"}
+  deepseekmath-7b:  {provider: openai,    model: deepseek-ai/deepseek-math-7b-rl,       key_env: LOCAL_API_KEY, base_url: "http://localhost:8000/v1"}
+  qwen2.5-math-72b: {provider: openai,    model: Qwen/Qwen2.5-Math-72B-Instruct,        key_env: LOCAL_API_KEY, base_url: "http://localhost:8000/v1"}
+  openmath-nemotron: {provider: openai,    model: nvidia/OpenMath-Nemotron-32B,          key_env: LOCAL_API_KEY, base_url: "http://localhost:8000/v1"}
+
+provers:
+  deepseek-prover-v2: {provider: openai,  model: deepseek-ai/DeepSeek-Prover-V2-7B,     key_env: LOCAL_API_KEY, base_url: "http://localhost:8000/v1"}
+  goedel-prover-v2:   {provider: openai,  model: Goedel-LM/Goedel-Prover-V2-32B,        key_env: LOCAL_API_KEY, base_url: "http://localhost:8000/v1"}
+  kimina-prover:      {provider: openai,  model: AI-MO/Kimina-Prover-72B,               key_env: LOCAL_API_KEY, base_url: "http://localhost:8000/v1"}

@@ -1,0 +1,12 @@
+{
+  "file": "lean/AI4StatTheory/Conformal.lean",
+  "nodes": [
+    {"name": "rank_bijective",  "deps": [],                                   "kind": "combinatorial"},
+    {"name": "card_rank_le",    "deps": ["rank_bijective"],                   "kind": "combinatorial"},
+    {"name": "rank_comp_perm",  "deps": [],                                   "kind": "combinatorial"},
+    {"name": "rank_le_prob_eq", "deps": ["rank_comp_perm"],                   "kind": "measure"},
+    {"name": "prob_rank_le",    "deps": ["card_rank_le", "rank_le_prob_eq"],  "kind": "measure"},
+    {"name": "coverage_lower",  "deps": ["prob_rank_le"],                     "kind": "arithmetic"},
+    {"name": "coverage_upper",  "deps": ["prob_rank_le"],                     "kind": "arithmetic"}
+  ]
+}

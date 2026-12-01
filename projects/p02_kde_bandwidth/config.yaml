@@ -1,0 +1,32 @@
+# OpenEvolve configuration (https://github.com/algorithmicsuperintelligence/openevolve).
+# Mutator models are served via OpenAI-compatible endpoints; one run per mutator
+# model allows the comparison described in the project README.
+max_iterations: 400
+checkpoint_interval: 25
+random_seed: 0
+
+llm:
+  api_base: "http://localhost:8000/v1"   # e.g. vLLM serving gpt-oss-120b, DeepSeek-R1 or Qwen3
+  models:
+    - name: "openai/gpt-oss-120b"
+      weight: 1.0
+  temperature: 0.7
+  max_tokens: 4096
+
+prompt:
+  system_message: |
+    The program selects the bandwidth of a one-dimensional Gaussian kernel density
+    estimator. The objective is low mean integrated squared error across smooth,
+    skewed, kurtotic and multimodal densities at sample sizes 100 to 1600.
+    Proposed changes should be statistically motivated (e.g. plug-in estimation of
+    curvature functionals, multimodality diagnostics, robust scale estimation) and
+    must keep the asymptotic order n^{-1/5}. Lookup tables keyed on the sample are
+    not permitted.
+
+database:
+  population_size: 200
+  num_islands: 4
+
+evaluator:
+  timeout: 180
+  parallel_evaluations: 4

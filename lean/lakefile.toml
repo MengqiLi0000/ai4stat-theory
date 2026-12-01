@@ -1,0 +1,13 @@
+name = "AI4StatTheory"
+defaultTargets = ["AI4StatTheory"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "master"
+
+[[lean_lib]]
+name = "AI4StatTheory"

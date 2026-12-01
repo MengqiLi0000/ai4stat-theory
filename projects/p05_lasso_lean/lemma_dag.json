@@ -1,0 +1,7 @@
+{
+  "file": "lean/AI4StatTheory/Lasso.lean",
+  "nodes": [
+    {"name": "error_in_cone",  "deps": [],                "kind": "deterministic"},
+    {"name": "l2_error_bound", "deps": ["error_in_cone"], "kind": "deterministic"}
+  ]
+}
